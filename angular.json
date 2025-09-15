@@ -7,7 +7,8 @@
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
-          "style": "scss"
+          "style": "scss",
+          "skipTests": true
         }
       },
       "root": "",
@@ -27,7 +28,10 @@
               }
             ],
             "styles": [
-              "src/styles.scss"
+              "node_modules/primeicons/primeicons.css",
+              "node_modules/primeflex/primeflex.css",
+              "src/styles.scss",
+              "node_modules/ngx-spinner/animations/line-spin-fade.css"
             ],
             "server": "src/main.server.ts",
             "outputMode": "server",
@@ -92,5 +96,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "269d1e6e-d5ee-44f7-a0f0-abfe92fe43d8"
   }
 }

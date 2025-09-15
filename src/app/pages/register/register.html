@@ -1,0 +1,109 @@
+<section>
+  <div class="container my-8">
+    <h1 class="my-3 font-bold capitalize">register form</h1>
+    <form [formGroup]="registerForm" (ngSubmit)="submit()">
+      <!-- Username -->
+            <div class="field">
+        <p-inputGroup>
+          <p-inputGroupAddon>
+            <i class="pi pi-user"></i>
+          </p-inputGroupAddon>
+          <input
+            pInputText
+            formControlName="name"
+            placeholder="Username"
+            autofocus
+          />
+        </p-inputGroup>
+
+        <div class="validation-msg">
+          @if (name.invalid && (name.dirty || name.touched)) {
+            @if (name.hasError('required')) {
+              <p-message severity="error" text="Username is required"></p-message>
+            }
+            @if (name.hasError('minlength')) {
+              <p-message severity="error" text="Must be at least 3 characters"></p-message>
+            }
+            @if (name.hasError('maxlength')) {
+              <p-message severity="error" text="Cannot exceed 20 characters"></p-message>
+            }
+          }
+        </div>
+      </div>
+      <!-- Email -->
+      <div class="field">
+        <p-inputGroup>
+          <p-inputGroupAddon>
+            <i class="pi pi-envelope"></i>
+          </p-inputGroupAddon>
+          <input pInputText formControlName="email" placeholder="email" />
+        </p-inputGroup>
+         <div class="validation-msg">
+          @if (email.invalid && (email.dirty || email.touched)) {
+            @if (email.hasError('required')) {
+              <p-message severity="error" text="Email is required"></p-message>
+            }
+            @if (email.hasError('email')) {
+              <p-message severity="error" text="Email is not valid"></p-message>
+            }
+          }
+        </div>
+      </div>
+      <!-- Password -->
+
+      <div class="field">
+        <p-inputGroup>
+          <p-inputGroupAddon>
+            <i class="pi pi-lock"></i>
+          </p-inputGroupAddon>
+          <input
+            pInputText
+            type="password"
+            formControlName="password"
+            placeholder="password"
+          />
+        </p-inputGroup>
+        <div class="validation-msg">
+          @if (password.invalid && (password.dirty || password.touched)) {
+            @if (password.hasError('required')) {
+              <p-message severity="error">Password is required</p-message>
+            }
+            @if (password.hasError('minlength')) {
+              <p-message severity="error">Must be at least 3 characters</p-message>
+            }
+            @if (password.hasError('maxlength')) {
+              <p-message severity="error">Cannot exceed 20 characters</p-message>
+            }
+          }
+        </div>
+      </div>
+      <!-- rePassword -->
+
+      <div class="field">
+        <p-inputGroup>
+          <p-inputGroupAddon>
+            <i class="pi pi-lock"></i>
+          </p-inputGroupAddon>
+          <input
+            pInputText
+            formControlName="confirmPassword"
+            placeholder="confirmPassword"
+            type="password"
+          />
+        </p-inputGroup>
+                <div class="validation-msg">
+          @if (confirmPassword.invalid && (confirmPassword.dirty || confirmPassword.touched)) {
+            @if (confirmPassword.hasError('required')) {
+              <p-message severity="error">Confirm Password is required</p-message>
+            }
+            @if (confirmPassword.hasError('passNotMatch')) {
+              <p-message severity="error">Passwords do not match</p-message>
+            }
+          }
+        </div>
+      </div>
+      <p-button type="submit" label="Submit" />
+    </form>
+  </div>
+</section>
+<ngx-spinner bdColor = "rgba(0, 0, 0, 0.8)" size = "medium" color = "#fff" type = "line-spin-fade" [fullScreen] = "true"></ngx-spinner>
